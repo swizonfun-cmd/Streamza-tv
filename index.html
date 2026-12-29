@@ -1,1 +1,63 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STREAMZA TV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080914;color:white;font-family:Arial,sans-serif}
+header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:#a78bfa}
+.logo span{color:#38bdf8}
+h2{font-size:19px;margin:20px 16px 12px}
+.hero{margin:10px 15px;padding:28px 20px;border-radius:18px;background:linear-gradient(135deg,#25104b,#102d55);min-height:180px}
+.hero h1{font-size:27px;margin:10px 0}
+.hero p{color:#c5c5d8}
+.tag{color:#a78bfa;font-size:12px;font-weight:bold}
+button{border:0;border-radius:22px;padding:12px 20px;background:#8b5cf6;color:white;font-weight:bold}
+.categories{display:flex;gap:10px;overflow:auto;padding:0 15px}
+.category{white-space:nowrap;background:#191a2c;padding:11px 17px;border-radius:20px;color:#ddd}
+.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 15px}
+.channel{background:#17182a;border-radius:14px;padding:22px 10px;text-align:center}
+.channel .symbol{font-size:30px;margin-bottom:10px}
+.channel small{color:#aaa}
+nav{position:fixed;bottom:0;background:#111222;width:100%;display:flex;justify-content:space-around;padding:15px 5px;color:#bbb}
+main{padding-bottom:75px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">STREAMZA <span>TV</span></div>
+<div>☰</div>
+</header>
+<main>
+<section class="hero">
+<div class="tag">WELCOME TO STREAMZA TV</div>
+<h1>Live TV, Anytime.</h1>
+<p>Your entertainment starts here.</p>
+<button onclick="document.getElementById('channels').scrollIntoView()">Explore Channels</button>
+</section>
+<h2>Browse Categories</h2>
+<div class="categories">
+<div class="category">All</div>
+<div class="category">Hindi</div>
+<div class="category">English</div>
+<div class="category">Tamil</div>
+<div class="category">Telugu</div>
+<div class="category">News</div>
+<div class="category">Sports</div>
+</div>
+<h2 id="channels">Popular Channels</h2>
+<div class="channels">
+<div class="channel"><div class="symbol">📺</div>Demo Channel 1<br><small>Entertainment</small></div>
+<div class="channel"><div class="symbol">📰</div>Demo Channel 2<br><small>News</small></div>
+<div class="channel"><div class="symbol">🏏</div>Demo Channel 3<br><small>Sports</small></div>
+<div class="channel"><div class="symbol">🎵</div>Demo Channel 4<br><small>Music</small></div>
+</div>
+</main>
+<nav><span>⌂ Home</span><span>📺 Live TV</span><span>♡ Favorites</span><span>⚙ Settings</span></nav>
+</body>
+</html>
+
