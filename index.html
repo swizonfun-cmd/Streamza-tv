@@ -3,66 +3,72 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STREAMZA TV</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080914;color:white;font-family:Arial}
-header{padding:20px;font-size:24px;font-weight:bold;color:#a78bfa}
-header span{color:#38bdf8}
-h2{margin:22px 16px}
-.player{margin:15px;background:#17182a;padding:12px;border-radius:16px}
-video{width:100%;background:#000;border-radius:12px;aspect-ratio:16/9}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#222;color:white;margin:8px 0}
-button{background:#8b5cf6;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
-.channels{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.channel{background:#191a2c;padding:22px 10px;border-radius:13px;text-align:center;cursor:pointer}
-.channel b{display:block;font-size:27px;margin-bottom:8px}
-small{color:#aaa}
-.note{padding:0 16px;color:#aaa;font-size:13px}
+body{margin:0;background:#080b18;color:white;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;background:#10152a}
+.logo{font-size:25px;font-weight:900;color:#a78bfa}
+.logo span{color:#38bdf8}
+.live{color:#ff4545;font-size:13px;font-weight:bold}
+main{padding:18px}
+h2{font-size:22px}
+.player{background:#151b30;border-radius:16px;padding:12px}
+video{width:100%;height:210px;background:#000;border-radius:12px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #343b59;background:#0c1225;color:white;margin-top:12px}
+button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px;background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;font-weight:bold;font-size:16px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.category{background:#171e35;padding:20px 10px;border-radius:12px;text-align:center;border:1px solid #293252;font-weight:bold}
+.channels{background:#151b30;border-radius:12px;padding:18px;margin-top:12px;color:#aab2ca}
+footer{text-align:center;color:#68738f;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-<header>STREAMZA <span>TV</span></header>
 
-<h2>📺 Live TV Player</h2>
+<header>
+<div class="logo">STREAMZA <span>TV</span></div>
+<div class="live">● LIVE TV</div>
+</header>
+
+<main>
+<h2>Welcome to STREAMZA TV</h2>
+<p style="color:#929db8">Your entertainment starts here.</p>
+
 <div class="player">
 <video id="video" controls playsinline></video>
-<p id="status">Select an authorized stream URL to play.</p>
-<input id="stream" type="url" placeholder="Paste M3U8 stream URL">
+<input id="stream" placeholder="Paste authorized M3U8 URL">
 <button onclick="playStream()">▶ PLAY LIVE TV</button>
 </div>
 
-<h2>Browse Channels</h2>
-<div class="channels">
-<div class="channel"><b>📺</b>Hindi TV<br><small>Demo Category</small></div>
-<div class="channel"><b>📰</b>News<br><small>Demo Category</small></div>
-<div class="channel"><b>🏏</b>Sports<br><small>Demo Category</small></div>
-<div class="channel"><b>🎵</b>Music<br><small>Demo Category</small></div>
-<div class="channel"><b>🌴</b>South TV<br><small>Demo Category</small></div>
-<div class="channel"><b>🙏</b>Devotional<br><small>Demo Category</small></div>
+<h2>Explore Categories</h2>
+<div class="categories">
+<div class="category">🇮🇳 Hindi TV</div>
+<div class="category">📰 News</div>
+<div class="category">🏏 Sports</div>
+<div class="category">🎵 Music</div>
+<div class="category">🎬 Entertainment</div>
+<div class="category">🙏 Devotional</div>
+<div class="category">🌎 English</div>
+<div class="category">🌟 South TV</div>
 </div>
-<p class="note">STREAMZA TV • Your Entertainment Destination</p>
+
+<h2>Live Channels</h2>
+<div class="channels">
+No channels added yet.<br>
+Your authorized playlist channels will appear here.
+</div>
+</main>
+
+<footer>© 2026 STREAMZA TV • All Rights Reserved</footer>
 
 <script>
 function playStream(){
- const url=document.getElementById("stream").value.trim();
- const video=document.getElementById("video");
- const status=document.getElementById("status");
- if(!url){
-  status.textContent="Please enter an authorized stream URL.";
-  return;
- }
- if(!/^https?:\/\//i.test(url)){
-  status.textContent="Please enter a valid HTTP or HTTPS URL.";
-  return;
- }
- video.src=url;
- video.play().then(()=>{
-  status.textContent="Playing Live TV";
- }).catch(()=>{
-  status.textContent="Stream could not play. Check the URL and stream compatibility.";
- });
+const url=document.getElementById("stream").value.trim();
+if(!url){alert("Please enter a stream URL");return;}
+const video=document.getElementById("video");
+video.src=url;
+video.play().catch(()=>alert("Stream could not play. Check the URL."));
 }
 </script>
 </body>
