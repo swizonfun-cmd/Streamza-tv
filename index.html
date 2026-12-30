@@ -3,61 +3,67 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STREAMZA TV</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080914;color:white;font-family:Arial,sans-serif}
-header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;color:#a78bfa}
-.logo span{color:#38bdf8}
-h2{font-size:19px;margin:20px 16px 12px}
-.hero{margin:10px 15px;padding:28px 20px;border-radius:18px;background:linear-gradient(135deg,#25104b,#102d55);min-height:180px}
-.hero h1{font-size:27px;margin:10px 0}
-.hero p{color:#c5c5d8}
-.tag{color:#a78bfa;font-size:12px;font-weight:bold}
-button{border:0;border-radius:22px;padding:12px 20px;background:#8b5cf6;color:white;font-weight:bold}
-.categories{display:flex;gap:10px;overflow:auto;padding:0 15px}
-.category{white-space:nowrap;background:#191a2c;padding:11px 17px;border-radius:20px;color:#ddd}
-.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 15px}
-.channel{background:#17182a;border-radius:14px;padding:22px 10px;text-align:center}
-.channel .symbol{font-size:30px;margin-bottom:10px}
-.channel small{color:#aaa}
-nav{position:fixed;bottom:0;background:#111222;width:100%;display:flex;justify-content:space-around;padding:15px 5px;color:#bbb}
-main{padding-bottom:75px}
+body{margin:0;background:#080914;color:white;font-family:Arial}
+header{padding:20px;font-size:24px;font-weight:bold;color:#a78bfa}
+header span{color:#38bdf8}
+h2{margin:22px 16px}
+.player{margin:15px;background:#17182a;padding:12px;border-radius:16px}
+video{width:100%;background:#000;border-radius:12px;aspect-ratio:16/9}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#222;color:white;margin:8px 0}
+button{background:#8b5cf6;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+.channels{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.channel{background:#191a2c;padding:22px 10px;border-radius:13px;text-align:center;cursor:pointer}
+.channel b{display:block;font-size:27px;margin-bottom:8px}
+small{color:#aaa}
+.note{padding:0 16px;color:#aaa;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">STREAMZA <span>TV</span></div>
-<div>☰</div>
-</header>
-<main>
-<section class="hero">
-<div class="tag">WELCOME TO STREAMZA TV</div>
-<h1>Live TV, Anytime.</h1>
-<p>Your entertainment starts here.</p>
-<button onclick="document.getElementById('channels').scrollIntoView()">Explore Channels</button>
-</section>
-<h2>Browse Categories</h2>
-<div class="categories">
-<div class="category">All</div>
-<div class="category">Hindi</div>
-<div class="category">English</div>
-<div class="category">Tamil</div>
-<div class="category">Telugu</div>
-<div class="category">News</div>
-<div class="category">Sports</div>
+<header>STREAMZA <span>TV</span></header>
+
+<h2>📺 Live TV Player</h2>
+<div class="player">
+<video id="video" controls playsinline></video>
+<p id="status">Select an authorized stream URL to play.</p>
+<input id="stream" type="url" placeholder="Paste M3U8 stream URL">
+<button onclick="playStream()">▶ PLAY LIVE TV</button>
 </div>
-<h2 id="channels">Popular Channels</h2>
+
+<h2>Browse Channels</h2>
 <div class="channels">
-<div class="channel"><div class="symbol">📺</div>Demo Channel 1<br><small>Entertainment</small></div>
-<div class="channel"><div class="symbol">📰</div>Demo Channel 2<br><small>News</small></div>
-<div class="channel"><div class="symbol">🏏</div>Demo Channel 3<br><small>Sports</small></div>
-<div class="channel"><div class="symbol">🎵</div>Demo Channel 4<br><small>Music</small></div>
+<div class="channel"><b>📺</b>Hindi TV<br><small>Demo Category</small></div>
+<div class="channel"><b>📰</b>News<br><small>Demo Category</small></div>
+<div class="channel"><b>🏏</b>Sports<br><small>Demo Category</small></div>
+<div class="channel"><b>🎵</b>Music<br><small>Demo Category</small></div>
+<div class="channel"><b>🌴</b>South TV<br><small>Demo Category</small></div>
+<div class="channel"><b>🙏</b>Devotional<br><small>Demo Category</small></div>
 </div>
-</main>
-<nav><span>⌂ Home</span><span>📺 Live TV</span><span>♡ Favorites</span><span>⚙ Settings</span></nav>
+<p class="note">STREAMZA TV • Your Entertainment Destination</p>
+
+<script>
+function playStream(){
+ const url=document.getElementById("stream").value.trim();
+ const video=document.getElementById("video");
+ const status=document.getElementById("status");
+ if(!url){
+  status.textContent="Please enter an authorized stream URL.";
+  return;
+ }
+ if(!/^https?:\/\//i.test(url)){
+  status.textContent="Please enter a valid HTTP or HTTPS URL.";
+  return;
+ }
+ video.src=url;
+ video.play().then(()=>{
+  status.textContent="Playing Live TV";
+ }).catch(()=>{
+  status.textContent="Stream could not play. Check the URL and stream compatibility.";
+ });
+}
+</script>
 </body>
 </html>
-
